@@ -4,6 +4,7 @@ FROM ruby:3.2.2
 RUN apt-get update -qq && apt-get install -y \
     build-essential \
     default-libmysqlclient-dev \
+    libpq-dev \
     chromium \
     chromium-driver \
     locales \
