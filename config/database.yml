@@ -15,5 +15,7 @@ test:
   database: app_test
 
 production:
-  <<: *default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   url: <%= ENV.fetch("DATABASE_URL", nil) %>
