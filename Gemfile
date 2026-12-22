@@ -32,6 +32,6 @@ group :test do
   gem 'simplecov', require: false
 end 
 
-grouop :production do
+group :production do
   gem 'pg'
 end
