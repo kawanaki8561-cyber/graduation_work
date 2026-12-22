@@ -34,7 +34,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2.2'
+          ruby-version: '3.2'
           bundler-cache: true # bundle installの高速キャッシュ化
 
       - name: Wait for MySQL
