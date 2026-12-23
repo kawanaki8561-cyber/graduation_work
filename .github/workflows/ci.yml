@@ -51,6 +51,11 @@ jobs:
           DATABASE_PASSWORD: password
         run: |
           bin/rails db:prepare
+          
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: '157'
 
       - name: Run RuboCop
         run: |
