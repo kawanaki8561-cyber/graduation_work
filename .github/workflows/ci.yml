@@ -53,10 +53,11 @@ jobs:
           bin/rails db:prepare
 
       - name: Set up Chrome
-        uses: browser-actions/setup-chrome@v1
         id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
         with:
           chrome-version: '157'
+          install-chromedriver: true
 
       - name: Run RuboCop
         run: |
@@ -69,6 +70,7 @@ jobs:
           DATABASE_USERNAME: root
           DATABASE_PASSWORD: password
           CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+          CHROMEDRIVER_PATH: ${{steps.setup-chrome.outputs.chromedriver-path}}
         run: |
           bundle exec rspec
 
