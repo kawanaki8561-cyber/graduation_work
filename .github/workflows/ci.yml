@@ -51,7 +51,7 @@ jobs:
           DATABASE_PASSWORD: password
         run: |
           bin/rails db:prepare
-          
+
       - name: Set up Chrome
         uses: browser-actions/setup-chrome@v1
         with:
@@ -67,6 +67,7 @@ jobs:
           DATABASE_HOST: 127.0.0.1
           DATABASE_USERNAME: root
           DATABASE_PASSWORD: password
+          SE_DEBUG: true
         run: |
           bundle exec rspec
 
