@@ -10,5 +10,6 @@ if [ "$RAILS_ENV" = "production" ]; then
   bundle exec rails db:migrate
 fi
 
+
 # 本来起動したかったプロセス（Railsサーバーなど）を実行する
 exec "$@"
