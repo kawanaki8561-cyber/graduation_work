@@ -6,8 +6,10 @@ rm -f /app/tmp/pids/server.pid
 
 # 本番環境のみ、コンテナ起動時に未実行のマイグレーションを自動適用する
 if [ "$RAILS_ENV" = "production" ]; then
+  bundle exec rails assets:precompile
   bundle exec rails db:migrate
 fi
+
 
 # 本来起動したかったプロセス（Railsサーバーなど）を実行する
 exec "$@"
