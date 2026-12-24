@@ -34,7 +34,7 @@ jobs:
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2.2'
+          ruby-version: '3.2'
           bundler-cache: true # bundle installの高速キャッシュ化
 
       - name: Wait for MySQL
@@ -52,6 +52,13 @@ jobs:
         run: |
           bin/rails db:prepare
 
+      - name: Set up Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: '157'
+          install-chromedriver: true
+
       - name: Run RuboCop
         run: |
           bundle exec rubocop
@@ -62,6 +69,8 @@ jobs:
           DATABASE_HOST: 127.0.0.1
           DATABASE_USERNAME: root
           DATABASE_PASSWORD: password
+          CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
+          CHROMEDRIVER_PATH: ${{steps.setup-chrome.outputs.chromedriver-path}}
         run: |
           bundle exec rspec
 

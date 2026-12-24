@@ -45,7 +45,7 @@ end
 
 Capybara.register_driver :arm_headless_chrome do |app|
   options = Selenium::WebDriver::Chrome::Options.new
-  options.binary = '/usr/bin/chromium' # Docker内にインストールしたChromiumのパス
+  options.binary = ENV.fetch('CHROME_BIN', '/usr/bin/chromium')
 
   options.add_argument('--headless=new') # バックグラウンドで起動
   options.add_argument('--no-sandbox')             # サンドボックス無効化（Dockerで必須）
@@ -54,7 +54,9 @@ Capybara.register_driver :arm_headless_chrome do |app|
   # options.add_argument('--window-size=1400,1400')
 
   # driven_by(:selenium, using: :headless_chrome)
-  service = Selenium::WebDriver::Service.chrome(path: '/usr/bin/chromedriver')
+  service = Selenium::WebDriver::Service.chrome(
+    path: ENV.fetch('CHROMEDRIVER_PATH', '/usr/bin/chromedriver')
+  )
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options, service: service)
 end
 
