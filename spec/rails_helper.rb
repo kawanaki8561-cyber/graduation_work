@@ -55,7 +55,7 @@ Capybara.register_driver :arm_headless_chrome do |app|
 
   # driven_by(:selenium, using: :headless_chrome)
   service = Selenium::WebDriver::Service.chrome(
-    path: ENV.ferch('CHROMEDRIVER_PATH', '/usr/bin/chromedriver')
+    path: ENV.fetch('CHROMEDRIVER_PATH', '/usr/bin/chromedriver')
   )
   Capybara::Selenium::Driver.new(app, browser: :chrome, options: options, service: service)
 end
